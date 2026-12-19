@@ -51,7 +51,7 @@ a{color:inherit}img{max-width:100%;display:block}
 .hero .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .hero .card img{border-radius:14px;height:360px;width:100%;object-fit:cover}
 .hero .card div{padding:12px 6px 4px;font-size:.92rem;color:#d4d6da}.hero .card b{color:#fff;display:block;font-family:Montserrat;font-size:1rem}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px}.hero .card{display:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);padding:56px 20px 64px}.hero .card img{height:340px!important}}
 
 /* números */
 .stats{background:var(--or);color:#fff}
@@ -212,8 +212,8 @@ footer h4{color:#fff;font-family:Montserrat;margin:0 0 10px;font-size:.98rem}foo
    </div>
   </div>
   <figure class="card" style="margin:0">
-   <img src="img/parkway-laje.jpg" alt="Laje residencial de 1.080 m² impermeabilizada no Park Way" width="1200" height="860">
-   <div><b>Park Way – DF</b>Laje residencial de 1.080 m² com manta asfáltica</div>
+   <img src="img/barreiras-predio.jpg" alt="Edifício residencial em Barreiras impermeabilizado pela Tunari" width="614" height="879" style="height:440px;object-position:center 35%">
+   <div><b>Barreiras – BA</b>Edifício residencial, dupla manta asfáltica na cobertura</div>
   </figure>
  </div>
 </div>
@@ -359,19 +359,21 @@ const why=[['eng','Engenheiro civil responsável','Projeto, ART e acompanhamento
 document.getElementById('why').innerHTML=why.map(([i,t,d])=>'<div><span class="n">'+svg(i)+'</span><div><h3>'+t+'</h3><p>'+d+'</p></div></div>').join('');
 
 const obras=[['parkway-laje','Park Way – DF','Laje residencial de 1.080 m²','df'],
-['lem-cooperfarms','Luís Eduardo Magalhães – BA','Edifício Cooperfarms','ba'],
-['barreiras-edificio','Barreiras – BA','Edifício residencial, dupla manta asfáltica','ba'],
+['lem-cooperfarms','Luís Eduardo Magalhães – BA','Edifício Cooperfarms','ba edificios'],
+['barreiras-predio','Barreiras – BA','Edifício residencial, dupla manta asfáltica','ba'],
+['inglaterra-residence','Inglaterra Residence','Edifício residencial','edificios'],
+['edificio-residencial','Edifícios residenciais','Lajes de cobertura e terraços com manta asfáltica','edificios'],
 ['brasilia-pvc','Brasília – DF','Cobertura em manta de PVC soldada a quente','df'],
 ['laje-recuperacao','Laje de cobertura','Recuperação completa com proteção mecânica','df'],
 ['lagosul-piscina','Lago Sul – DF','Piscina enterrada','piscinas'],
 ['piscina-teste','Piscina em cobertura','Teste de estanqueidade com lâmina d\'água','piscinas'],
 ['ceilandia-reservatorio','Ceilândia – DF','Reservatório','piscinas'],
 ['manta-detalhe','Lajes e coberturas','Manta asfáltica com arremates em platibanda','df']];
-const filtros=[['todas','Todas'],['df','Distrito Federal'],['ba','Oeste da Bahia'],['piscinas','Piscinas e reservatórios']];
+const filtros=[['todas','Todas'],['edificios','Edifícios'],['df','Distrito Federal'],['ba','Oeste da Bahia'],['piscinas','Piscinas e reservatórios']];
 const gal=document.getElementById('gal'),chips=document.getElementById('chips');
 gal.innerHTML=obras.map(([f,t,d,c])=>'<figure class="rv" data-c="'+c+'"><img src="img/'+f+'.jpg" alt="'+t+' – '+d+'" loading="lazy"><figcaption><b>'+t+'</b>'+d+'</figcaption></figure>').join('');
 chips.innerHTML=filtros.map(([k,l],i)=>'<button type="button" data-k="'+k+'" aria-pressed="'+(i===0)+'">'+l+'</button>').join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gal.querySelectorAll('figure').forEach(f=>{f.hidden=!(b.dataset.k==='todas'||f.dataset.c===b.dataset.k);f.classList.add('in')})});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));gal.querySelectorAll('figure').forEach(f=>{f.hidden=!(b.dataset.k==='todas'||f.dataset.c.split(' ').includes(b.dataset.k));f.classList.add('in')})});
 
 const steps=[['Visita técnica','Avaliamos o local e identificamos a causa do problema.'],['Orçamento','Proposta clara com sistema, materiais, etapas e prazos.'],['Planejamento','Cronograma, ART e compra dos materiais.'],['Execução','Equipe especializada com acompanhamento do engenheiro.'],['Teste e entrega','Teste de estanqueidade de 72 h, vistoria final e garantia de 5 anos.']];
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>'<div><h3>'+t+'</h3><p>'+d+'</p></div>').join('');
