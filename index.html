@@ -212,8 +212,8 @@ footer h4{color:#fff;font-family:Montserrat;margin:0 0 10px;font-size:.98rem}foo
    </div>
   </div>
   <figure class="card" style="margin:0">
-   <img src="img/barreiras-predio.jpg" alt="Edifício residencial em Barreiras impermeabilizado pela Tunari" width="614" height="879" style="height:440px;object-position:center 35%">
-   <div><b>Barreiras – BA</b>Edifício residencial, dupla manta asfáltica aderida com asfalto oxidado</div>
+   <img src="img/torre-cobertura.jpg" alt="Cobertura de edifício residencial impermeabilizada com manta asfáltica pela Tunari" width="901" height="1600" style="height:480px;object-position:center 30%" fetchpriority="high">
+   <div><b>Edifício residencial</b>Cobertura impermeabilizada com manta asfáltica</div>
   </figure>
  </div>
 </div>
@@ -237,7 +237,7 @@ footer h4{color:#fff;font-family:Montserrat;margin:0 0 10px;font-size:.98rem}foo
 <section class="dark" id="diferenciais">
  <div class="wrap why">
   <div class="pic rv">
-   <img src="img/piscina-teste.jpg" alt="Teste de estanqueidade com lâmina d'água em piscina de cobertura" loading="lazy" width="900" height="1200">
+   <img src="img/teste-laminadagua.jpg" alt="Teste de estanqueidade com lâmina d'água sobre manta asfáltica" loading="lazy" width="1200" height="1600">
    <div class="badge"><b>72 h</b><span>de lâmina d'água antes do acabamento</span></div>
   </div>
   <div class="rv">
@@ -358,7 +358,13 @@ const why=[['eng','Engenheiro civil responsável','Projeto, ART e acompanhamento
 ['doc','Proposta clara','Sistema, materiais, etapas e prazo definidos antes de começar.']];
 document.getElementById('why').innerHTML=why.map(([i,t,d])=>'<div><span class="n">'+svg(i)+'</span><div><h3>'+t+'</h3><p>'+d+'</p></div></div>').join('');
 
-const obras=[['parkway-laje','Park Way – DF','Laje residencial de 1.080 m²','df'],
+const obras=[['torre-cobertura','Edifício residencial','Cobertura com manta asfáltica','edificios'],
+['piscina-laje-cobertura','Piscina e laje de cobertura','Manta asfáltica antes da proteção mecânica','piscinas edificios'],
+['equipe-aplicando','Equipe em obra','Aplicação de manta asfáltica a maçarico','piscinas'],
+['teste-laminadagua','Teste de estanqueidade','Lâmina d\'água sobre a manta por 72 h','edificios'],
+['manta-emendas','Laje de cobertura','Emendas sobrepostas e arremates nas bordas','edificios'],
+['teste-enchendo','Início do teste de 72 h','Laje recebendo a lâmina d\'água','edificios'],
+['parkway-laje','Park Way – DF','Laje residencial de 1.080 m²','df'],
 ['lem-cooperfarms','Luís Eduardo Magalhães – BA','Edifício Cooperfarms','ba edificios'],
 ['barreiras-predio','Barreiras – BA','Edifício residencial, dupla manta asfáltica','ba'],
 ['inglaterra-residence','Inglaterra Residence','Edifício residencial','edificios'],
