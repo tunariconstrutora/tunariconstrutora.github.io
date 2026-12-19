@@ -213,7 +213,7 @@ footer h4{color:#fff;font-family:Montserrat;margin:0 0 10px;font-size:.98rem}foo
   </div>
   <figure class="card" style="margin:0">
    <img src="img/barreiras-predio.jpg" alt="Edifício residencial em Barreiras impermeabilizado pela Tunari" width="614" height="879" style="height:440px;object-position:center 35%">
-   <div><b>Barreiras – BA</b>Edifício residencial, dupla manta asfáltica na cobertura</div>
+   <div><b>Barreiras – BA</b>Edifício residencial, dupla manta asfáltica aderida com asfalto oxidado</div>
   </figure>
  </div>
 </div>
@@ -344,11 +344,11 @@ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
 olho:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>'};
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>';
 
-const svc=[['laje','Lajes e terraços','Fim das infiltrações e goteiras no teto, com manta asfáltica ou sistema líquido.'],
-['telha','Telhados e coberturas','Telhados, calhas, rufos e coberturas residenciais e comerciais.'],
-['galpao','Galpões e coberturas metálicas','Armazéns, indústrias e estruturas do agronegócio, com manta aluminizada.'],
-['gota','Piscinas e reservatórios','Piscinas enterradas e de cobertura, caixas d\'água e cisternas.'],
-['predio','Condomínios e garagens','Coberturas, subsolos e garagens de prédio, com atendimento ao síndico.'],
+const svc=[['laje','Lajes e terraços','Fim das infiltrações e goteiras, com manta asfáltica, manta aluminizada ou manta de PVC.'],
+['telha','Telhados e coberturas','Telhados, calhas e coberturas residenciais e comerciais.'],
+['galpao','Galpões e coberturas metálicas','Armazéns, indústrias, obras comerciais e estruturas do agronegócio.'],
+['gota','Piscinas e reservatórios','Piscinas enterradas e em cobertura, reservatórios e espelhos d\'água.'],
+['predio','Edifícios e condomínios','Lajes de cobertura e terraços de edifícios residenciais e comerciais.'],
 ['camadas','Manta PVC e PEAD','Coberturas com PVC soldado a quente, lagos, canais e contenções com PEAD.']];
 document.getElementById('svc').innerHTML=svc.map(([i,t,d])=>'<article class="rv"><div class="ico">'+svg(i)+'</div><h3>'+t+'</h3><p>'+d+'</p></article>').join('');
 
@@ -364,11 +364,13 @@ const obras=[['parkway-laje','Park Way – DF','Laje residencial de 1.080 m²','
 ['inglaterra-residence','Inglaterra Residence','Edifício residencial','edificios'],
 ['edificio-residencial','Edifícios residenciais','Lajes de cobertura e terraços com manta asfáltica','edificios'],
 ['brasilia-pvc','Brasília – DF','Cobertura em manta de PVC soldada a quente','df'],
-['laje-recuperacao','Laje de cobertura','Recuperação completa com proteção mecânica','df'],
-['lagosul-piscina','Lago Sul – DF','Piscina enterrada','piscinas'],
+['laje-recuperacao','Laje com recuperação completa','Manta asfáltica concluída, antes da proteção mecânica','df'],
+['lagosul-piscina','Lago Sul – DF','Piscina enterrada com argamassa polimérica','piscinas'],
 ['piscina-teste','Piscina em cobertura','Teste de estanqueidade com lâmina d\'água','piscinas'],
-['ceilandia-reservatorio','Ceilândia – DF','Reservatório','piscinas'],
-['manta-detalhe','Lajes e coberturas','Manta asfáltica com arremates em platibanda','df']];
+['ceilandia-reservatorio','Ceilândia – DF','Reservatório MPU','piscinas'],
+['laje-platibanda','Lajes de cobertura','Manta asfáltica com arremates em platibandas e paredes','edificios'],
+['espelho-dagua','Espelho d\'água','Regularização e impermeabilização','piscinas'],
+['aguasclaras-deck','Águas Claras – DF','Deck de piscina','piscinas']];
 const filtros=[['todas','Todas'],['edificios','Edifícios'],['df','Distrito Federal'],['ba','Oeste da Bahia'],['piscinas','Piscinas e reservatórios']];
 const gal=document.getElementById('gal'),chips=document.getElementById('chips');
 gal.innerHTML=obras.map(([f,t,d,c])=>'<figure class="rv" data-c="'+c+'"><img src="img/'+f+'.jpg" alt="'+t+' – '+d+'" loading="lazy"><figcaption><b>'+t+'</b>'+d+'</figcaption></figure>').join('');
@@ -378,7 +380,7 @@ chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retu
 const steps=[['Visita técnica','Avaliamos o local e identificamos a causa do problema.'],['Orçamento','Proposta clara com sistema, materiais, etapas e prazos.'],['Planejamento','Cronograma, ART e compra dos materiais.'],['Execução','Equipe especializada com acompanhamento do engenheiro.'],['Teste e entrega','Teste de estanqueidade de 72 h, vistoria final e garantia de 5 anos.']];
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>'<div><h3>'+t+'</h3><p>'+d+'</p></div>').join('');
 
-const who=[['Proprietários','Casas e apartamentos com infiltração, obra nova ou reforma.'],['Síndicos e administradoras','Coberturas, garagens e reservatórios de condomínio.'],['Construtoras e engenheiros','Impermeabilização terceirizada para obras em andamento.'],['Empresas, hospitais e agro','Galpões, indústrias, armazéns e obras comerciais.']];
+const who=[['Proprietários','Casas e apartamentos com infiltração, obra nova ou reforma.'],['Síndicos e administradoras','Coberturas, terraços e reservatórios de condomínio.'],['Construtoras e engenheiros','Impermeabilização terceirizada para obras em andamento.'],['Empresas, hospitais e agro','Galpões, indústrias, armazéns e obras comerciais.']];
 document.getElementById('who').innerHTML=who.map(([t,d])=>'<div><h3>'+t+'</h3><p>'+d+'</p></div>').join('');
 
 const reg=[['Distrito Federal','Brasília e todas as regiões: Plano Piloto, Lago Sul, Lago Norte, Sudoeste, Noroeste, Park Way, Águas Claras, Taguatinga, Guará, Vicente Pires, Sobradinho, Gama, Ceilândia e demais.'],['Entorno do DF','Valparaíso de Goiás, Luziânia, Formosa, Cidade Ocidental, Novo Gama, Águas Lindas, Santo Antônio do Descoberto, Planaltina de Goiás e Padre Bernardo.'],['Oeste da Bahia','Barreiras e Luís Eduardo Magalhães (LEM), com foco em galpões, armazéns, edifícios e obras comerciais.'],['Goiás e Minas','Cristalina, Catalão e outras cidades sob consulta.']];
