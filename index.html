@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Tag do Google (Google Ads): mede visitas do anúncio e cliques no WhatsApp -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16505972228"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','AW-16505972228',{allow_ad_personalization_signals:false});</script>
 <title>Tunari Construtora | Impermeabilização com garantia de 5 anos – DF, GO e BA</title>
 <meta name="description" content="Impermeabilização de lajes, terraços, telhados, coberturas metálicas, galpões, piscinas e reservatórios. Visita técnica gratuita, teste de estanqueidade de 72 h, garantia de 5 anos e engenheiro civil responsável.">
 <meta name="theme-color" content="#2B2D31">
@@ -368,7 +371,7 @@ footer h4{color:#fff;font-family:Montserrat;margin:0 0 12px;font-size:.78rem;let
 {
 const ZAP='5561995571087',MSG='Olá! Vim pelo site e quero agendar uma visita técnica gratuita.';
 const url='https://wa.me/'+ZAP+'?text='+encodeURIComponent(MSG);
-document.querySelectorAll('a.wa').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>{window.dataLayer=window.dataLayer||[];dataLayer.push({event:'clique_whatsapp',origem:a.dataset.src});if(typeof gtag==='function')gtag('event','clique_whatsapp',{origem:a.dataset.src})})});
+document.querySelectorAll('a.wa').forEach(a=>{a.href=url;a.target='_blank';a.rel='noopener';a.addEventListener('click',()=>{gtag('event','clique_whatsapp',{origem:a.dataset.src});gtag('event','conversion',{send_to:'AW-16505972228/Tkp9CJ7cj9cdEITM1L49'})})});
 
 const I={
 laje:'<path d="M3 10h18M5 10v9M19 10v9M3 19h18M12 3l9 7H3z"/>',
